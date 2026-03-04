@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Map Visualizer | Sophisticated Analytics</title>
+  <script type="module" crossorigin src="./assets/index-TfnzM9A4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dp3iq9vh.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <i data-lucide="globe"></i>
+            WorldMap Visualizer
+        </div>
+        <div class="header-actions">
+            <button id="theme-toggle" class="theme-toggle" title="Toggle Dark/Light Mode">
+                <i data-lucide="sun" id="theme-icon-light"></i>
+                <i data-lucide="moon" id="theme-icon-dark" style="display:none;"></i>
+            </button>
+            <div style="height: 24px; width: 1px; background: var(--border-color);"></div>
+            <button id="download-btn" class="btn">
+                <i data-lucide="download"></i>
+                Export Visualization
+            </button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="label">Countries</div>
+                    <div id="summary-count" class="value">0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Avg Value</div>
+                    <div id="summary-avg" class="value">0</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title"><i data-lucide="file-text"></i> Data Import</h3>
+                <div class="control-group">
+                    <div class="input-field">
+                        <label>Upload CSV (Name, Value)</label>
+                        <input type="file" id="csv-upload" accept=".csv" style="font-size: 0.75rem;">
+                    </div>
+                    <button id="clear-data-btn" class="btn btn-secondary" style="width: 100%; font-size: 0.75rem;">
+                        <i data-lucide="trash-2"></i> Clear All Colors
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title"><i data-lucide="settings"></i> Map & Title Settings</h3>
+                <div class="control-group">
+                    <div class="input-field">
+                        <label>Main Title (use \n for subtitle)</label>
+                        <textarea id="map-title-input" rows="2" placeholder="World Map">World Map</textarea>
+                    </div>
+                    <div class="color-pickers">
+                        <div class="input-field">
+                            <label>Title Size (rem)</label>
+                            <input type="number" id="title-size" value="2.5" step="0.1">
+                        </div>
+                        <div class="input-field">
+                            <label>Scale (Size)</label>
+                            <div class="range-input">
+                                <input type="range" id="map-scale" min="50" max="2000" value="150">
+                                <span id="scale-val" style="font-size: 0.7rem; min-width: 30px;">150</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title"><i data-lucide="palette"></i> Heat Map Palette</h3>
+                <div class="control-group">
+                    <div class="input-field">
+                        <label>Predefined Palettes</label>
+                        <select id="palette-select">
+                            <option value="">Custom...</option>
+                        </select>
+                    </div>
+                    <div id="gradient-stops-container" class="control-group">
+                        <!-- Dynamic Stops -->
+                    </div>
+                    <button id="add-stop-btn" class="btn btn-secondary" style="width: 100%; font-size: 0.75rem;">
+                        <i data-lucide="plus"></i> Add Color Stop
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title"><i data-lucide="type"></i> Typography & Labels</h3>
+                <div class="control-group">
+                    <div class="color-pickers">
+                        <div class="input-field">
+                            <label>Font Family</label>
+                            <select id="label-font">
+                                <option value="Times New Roman">Times New Roman</option>
+                                <option value="Inter">Inter</option>
+                                <option value="Roboto">Roboto</option>
+                                <option value="'Courier New', Courier, monospace">Monospace</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label>Label Angle</label>
+                            <div class="range-input">
+                                <input type="range" id="label-angle" min="-180" max="180" value="0">
+                                <span id="angle-val" style="font-size: 0.7rem;">0°</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="color-pickers" style="grid-template-columns: 1fr;">
+                        <div class="input-field" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="show-all-labels">
+                            <label for="show-all-labels">Show All Label Names</label>
+                        </div>
+                        <div class="input-field" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="show-selected-only">
+                            <label for="show-selected-only">Show Only Selected Label</label>
+                        </div>
+                        <div class="input-field" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="show-values" checked>
+                            <label for="show-values">Show Values</label>
+                        </div>
+                        <div class="input-field" style="flex-direction: row; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="show-lines" checked>
+                            <label for="show-lines">Show Leader Lines</label>
+                        </div>
+                    </div>
+                    <button id="fit-to-screen" class="btn btn-secondary"
+                        style="width: 100%; font-size: 0.75rem; margin-top: 0.5rem;">
+                        <i data-lucide="maximize"></i> Fit Map to View
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section" style="flex: 1; display: flex; flex-direction: column; min-height: 400px;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                    <h3 class="section-title" style="margin: 0;"><i data-lucide="table"></i> Country Search</h3>
+                    <button id="undo-btn" class="btn btn-secondary" style="padding: 0.4rem; border-radius: 8px;"
+                        disabled>
+                        <i data-lucide="undo" style="width: 14px; height: 14px;"></i>
+                    </button>
+                </div>
+                <div class="search-container" style="padding: 0; margin-bottom: 0.75rem;">
+                    <input type="text" id="country-search" class="search-input" placeholder="Search countries...">
+                </div>
+                <div class="data-table-container" style="flex: 1;">
+                    <table id="country-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%;">Country</th>
+                                <th style="width: 20%;">Val</th>
+                                <th style="width: 15%;">Siz</th>
+                                <th style="width: 10%;">Col</th>
+                                <th style="width: 15%;">VSiz</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </aside>
+
+        <main class="viewer">
+            <div id="map-export-area">
+                <div id="map-container">
+                    <h1 id="map-title-display">World Map Analytics</h1>
+                    <svg id="world-map"></svg>
+                    <div class="legend" id="map-legend"
+                        style="display: none; position: absolute; pointer-events: all; cursor: move; z-index: 20;">
+                        <!-- Legend SVG -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>
